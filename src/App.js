@@ -164,11 +164,12 @@ function App() {
                     <Orders />
                   </RequireAuth>
                 } />
-                <Route path="/orders/:id" element={
-                  <RequireAuth title={t('common.guard.trackOrder')}>
-                    <OrderDetails />
-                  </RequireAuth>
-                } />
+                {/* A single order opens for its owner (signed in) or for the
+                    guest who placed it, through the tracking token issued at
+                    checkout. The page resolves which credential applies and
+                    shows a sign-in prompt when it has neither, so it is not
+                    wrapped in RequireAuth. */}
+                <Route path="/orders/:id" element={<OrderDetails />} />
                 <Route path="/addresses" element={
                   <RequireAuth title={t('common.guard.manageAddresses')}>
                     <Addresses />

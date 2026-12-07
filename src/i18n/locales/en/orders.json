@@ -3,6 +3,8 @@
   "trackTitle": "TRACK ORDER",
   "orderTitle": "ORDER",
   "errorTitle": "Something went wrong",
+  "trackSignInTitle": "Sign in to track this order",
+  "trackSignInText": "Guest orders are tracked on the device that placed them. Sign in with the account you ordered from, or open the tracking link from that device.",
   "notFoundTitle": "Order not found",
   "notFoundText": "We couldn't find that order on your account.",
   "emptyTitle": "You haven't ordered yet.",

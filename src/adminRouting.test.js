@@ -417,3 +417,61 @@ test('a failed profile read is reported instead of silently passing as a custome
     )
   ).toBe(true);
 });
+// The admin login used to fail in silence: signing in with a customer account
+// left the form filled, showed no message and (because the redirect target was
+// the same URL) did nothing visible. The role mismatch now has to be stated in
+// the card, not only in a transient toast.
+test('a customer signing in at /admin/login is told why it failed', async () => {
+  seedUser('cust-1', { role: 'customer', email: 'cust@example.com' });
+  goTo('/admin/login');
+  render(<App />);
+  await resolveAuth(null);
+
+  await waitFor(() =>
+    expect(screen.getByText(/Restaurant Admin/i)).toBeInTheDocument()
+  );
+
+  await signInThroughForm(
+    'cust@example.com',
+    'secret123',
+    { uid: 'cust-1', email: 'cust@example.com' },
+    /Admin Login/i
+  );
+
+  const messages = await screen.findAllByText(/This is a customer account/i);
+  expect(messages.length).toBeGreaterThan(0);
+  // The attempt stays on the admin login page; the dashboard is never shown.
+  expect(window.location.pathname).toBe('/admin/login');
+  expect(screen.queryByText(/RESTRICTED AREA/i)).not.toBeInTheDocument();
+});
+
+test('a valid owner signing in at /admin/login reaches the dashboard', async () => {
+  seedUser('owner-1', {
+    role: 'restaurant_owner',
+    restaurantId: 'restaurant-pizza-demo',
+    restaurantIds: { 'restaurant-pizza-demo': true },
+    email: 'owner@example.com',
+  });
+  seedRestaurant({
+    id: 'restaurant-pizza-demo',
+    name: 'Demo Pizza',
+    ownerId: 'owner-1',
+  });
+  goTo('/admin/login');
+  render(<App />);
+  await resolveAuth(null);
+
+  await waitFor(() =>
+    expect(screen.getByText(/Restaurant Admin/i)).toBeInTheDocument()
+  );
+
+  await signInThroughForm(
+    'owner@example.com',
+    'secret123',
+    { uid: 'owner-1', email: 'owner@example.com' },
+    /Admin Login/i
+  );
+
+  await waitFor(() => expect(window.location.pathname).toBe('/admin'));
+  expect(screen.queryByText(/This is a customer account/i)).not.toBeInTheDocument();
+});

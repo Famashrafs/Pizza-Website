@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import { useOrder } from '../hooks/useOrder';
 import { reorder, cancelOrder } from '../services/orderService';
+import { getLastOrder } from '../services/storage';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import OrderStatusTracker from '../components/OrderStatusTracker';
@@ -15,9 +16,23 @@ import { formatDateTime, formatMoney } from '../i18n/format';
 function OrderDetails() {
   const { t, i18n } = useTranslation();
   const { id } = useParams();
-  const { currentUser } = useAuth();
-  const uid = currentUser?.uid;
-  const { status, order, error, reload } = useOrder(id, uid);
+  const [searchParams] = useSearchParams();
+  const { currentUser, isGuest } = useAuth();
+  // An anonymous guest session is not an account: it must not be treated as
+  // ownership of the order (and it disappears with the browser session). The
+  // token path below is what authorizes a guest.
+  const uid = currentUser && !isGuest ? currentUser.uid : null;
+
+  // A guest has no account to sign in to, so the page opens the order with the
+  // tracking token issued at checkout. It travels either in the link
+  // (?token=…) or in the device-local record written when the order was placed
+  // — the same record the confirmation page recovers from.
+  const saved = getLastOrder();
+  const guestToken =
+    searchParams.get('token') ||
+    (saved && saved.orderId === id ? saved.token || null : null);
+
+  const { status, order, error, reload } = useOrder(id, uid, guestToken);
   const { addItem } = useCart();
   const { showToast } = useToast();
   const [confirmingCancel, setConfirmingCancel] = useState(false);
@@ -30,6 +45,26 @@ function OrderDetails() {
           <h1 className="landing-title">{t('orders.trackTitle')}</h1>
         </div>
         <div className="order-detail order-detail--skeleton" />
+      </div>
+    );
+  }
+
+  if (status === 'unauthorized') {
+    return (
+      <div className="auth-page">
+        <div className="landing-page">
+          <h1 className="landing-title">{t('orders.trackTitle')}</h1>
+        </div>
+        <div className="auth-card">
+          <h2>{t('orders.trackSignInTitle')}</h2>
+          <p className="auth-subtitle">{t('orders.trackSignInText')}</p>
+          <Link to="/login/customer" className="contact-btn empty-cart-btn">
+            {t('auth.buttonLogIn')}
+          </Link>
+          <Link to="/menu" className="menu-btn">
+            {t('orders.browseMenu')}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -71,7 +106,9 @@ function OrderDetails() {
   }
 
   const isPickup = order.fulfillmentType === 'pickup';
-  const canCancel = order.canCancel && !order.isCancelled;
+  // Cancelling is an account action (it re-reads ownership server-side); a
+  // guest tracking link is read-only.
+  const canCancel = Boolean(uid) && order.canCancel && !order.isCancelled;
 
   // The stored payment method key is data; only the label shown next to it is
   // translated, with the raw key kept as the fallback for unknown methods.
@@ -250,9 +287,11 @@ function OrderDetails() {
         </div>
 
         <div className="order-detail-actions">
-          <Link to="/orders" className="menu-btn">
-            {t('orders.allOrders')}
-          </Link>
+          {uid && (
+            <Link to="/orders" className="menu-btn">
+              {t('orders.allOrders')}
+            </Link>
+          )}
           <button
             type="button"
             className="menu-btn"

@@ -10,7 +10,7 @@ import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 import { useToast } from '../context/ToastContext';
 import { createSimpleCartItem, hasCustomization } from '../utils/cartItem';
-import { formatMoney } from '../i18n/format';
+import { formatMoney, isolateDirection } from '../i18n/format';
 import {
   localizedProductCategory,
   localizedProductDescription,
@@ -89,14 +89,16 @@ function ProductCard({ product, onCustomize }) {
           </span>
         </div>
         <h4>{name}</h4>
-        <p className="product-desc">{description}</p>
+        <p className="product-desc" dir="auto">{description}</p>
         <div className="product-foot">
           <span className="price">
             {customizable
               ? t('menu.priceFrom', {
-                  price: formatMoney(product.basePrice, i18n.language),
+                  // The amount is isolated so an RTL sentence keeps it as one
+                  // left-to-right run: "ابتداءً من $11.99", not "11.99$ …".
+                  price: isolateDirection(formatMoney(product.basePrice, i18n.language)),
                 })
-              : formatMoney(product.basePrice, i18n.language)}
+              : isolateDirection(formatMoney(product.basePrice, i18n.language))}
           </span>
           <button
             className="product-add"

@@ -15,7 +15,7 @@ import {
   resolveSize,
   validateConfiguration,
 } from '../utils/cartItem';
-import { formatMoney } from '../i18n/format';
+import { formatMoney, isolateDirection } from '../i18n/format';
 import {
   localizedOptionLabel,
   localizedProductCategory,
@@ -78,7 +78,9 @@ function ProductModal({
   const formatAdjust = (value) => {
     const amount = Number(value) || 0;
     if (amount === 0) return t('menu.included');
-    const price = formatMoney(Math.abs(amount), i18n.language);
+    // The sign belongs to the number: "+$2.00" / "-$2.00" must stay one
+    // left-to-right run or an RTL paragraph renders it as "$2.00-".
+    const price = isolateDirection(formatMoney(Math.abs(amount), i18n.language));
     return amount > 0
       ? t('menu.pricePlus', { price })
       : t('menu.priceAdjustMinus', { price });
@@ -262,7 +264,7 @@ function ProductModal({
               </span>
             </div>
             <h3 id="product-modal-title">{displayName}</h3>
-            <p className="product-desc">{displayDescription}</p>
+            <p className="product-desc" dir="auto">{displayDescription}</p>
 
             {product.ingredients && product.ingredients.length > 0 && (
               <div className="ingredient-chips">
@@ -384,7 +386,9 @@ function ProductModal({
                           {unavailable
                             ? t('menu.soldOut')
                             : t('menu.pricePlus', {
-                                price: formatMoney(option.price, i18n.language),
+                                price: isolateDirection(
+                                  formatMoney(option.price, i18n.language)
+                                ),
                               })}
                         </small>
                       </label>
@@ -453,7 +457,9 @@ function ProductModal({
                 {formatMoney(total, i18n.language)}
               </span>
               <small>
-                {t('menu.priceEach', { price: formatMoney(unitPrice, i18n.language) })}
+                {t('menu.priceEach', {
+                  price: isolateDirection(formatMoney(unitPrice, i18n.language)),
+                })}
               </small>
             </div>
 
@@ -483,7 +489,7 @@ function ProductModal({
               aria-disabled={!validation.valid}
             >
               {mode === 'edit' ? t('menu.updateCart') : t('menu.addToCart')} ·{' '}
-              {formatMoney(total, i18n.language)}
+              {isolateDirection(formatMoney(total, i18n.language))}
             </button>
           </div>
         </div>

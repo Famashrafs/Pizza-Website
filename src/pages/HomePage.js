@@ -22,7 +22,7 @@ import {
 import { fetchProducts, getCategories } from '../services/menuService';
 import { PROMO_CODES } from '../utils/cartPricing';
 import { RESTAURANT_SETTINGS } from '../config/restaurant';
-import { formatMoney } from '../i18n/format';
+import { formatMoney, formatMinuteRange, isolateDirection } from '../i18n/format';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { hasCustomization, createCartItem, createSimpleCartItem } from '../utils/cartItem';
@@ -67,8 +67,13 @@ function HomePage() {
       title: t('valueDeliveryTitle', { ns: 'home' }),
       text: t('valueDeliveryText', {
         ns: 'home',
-        min: RESTAURANT_SETTINGS.delivery.estimatedMinutes[0],
-        max: RESTAURANT_SETTINGS.delivery.estimatedMinutes[1],
+        // One isolated run: an RTL paragraph must not flip "35–50" to "50–35".
+        range: isolateDirection(
+          formatMinuteRange(
+            RESTAURANT_SETTINGS.delivery.estimatedMinutes[0],
+            RESTAURANT_SETTINGS.delivery.estimatedMinutes[1]
+          )
+        ),
       }),
     },
   ];
@@ -216,8 +221,12 @@ function HomePage() {
                     <strong>
                       {t('deliveryEstimate', {
                         ns: 'home',
-                        min: RESTAURANT_SETTINGS.delivery.estimatedMinutes[0],
-                        max: RESTAURANT_SETTINGS.delivery.estimatedMinutes[1],
+                        range: isolateDirection(
+                          formatMinuteRange(
+                            RESTAURANT_SETTINGS.delivery.estimatedMinutes[0],
+                            RESTAURANT_SETTINGS.delivery.estimatedMinutes[1]
+                          )
+                        ),
                       })}
                     </strong>
                     <span>{t('freshAtYourDoor', { ns: 'home' })}</span>
@@ -303,15 +312,19 @@ function HomePage() {
                         </span>
                       </div>
                       <h3>{name}</h3>
-                      <p>{description}</p>
+                      <p dir="auto">{description}</p>
                       <div className="mini-card-foot">
                         <span className="price">
                           {hasCustomization(product)
                             ? t('priceFrom', {
                                 ns: 'home',
-                                price: formatMoney(product.basePrice, i18n.language),
+                                price: isolateDirection(
+                                  formatMoney(product.basePrice, i18n.language)
+                                ),
                               })
-                            : formatMoney(product.basePrice, i18n.language)}
+                            : isolateDirection(
+                                formatMoney(product.basePrice, i18n.language)
+                              )}
                         </span>
                         <button
                           type="button"

@@ -22,7 +22,11 @@ export const PROFILE_COMPLETION_CRITERIA = [
     label: 'Full name',
     hint: 'Add your full name',
     section: 'profile',
-    complete: (p) => Boolean((p.displayName || '').trim()),
+    // `normalizeAccount` exposes the name as `name` (Firebase displayName, else
+    // the Firestore profile). Reading only `displayName` here meant a signed-up
+    // customer who already had a name on screen was still told to add one, and
+    // the percentage could never reach 100%.
+    complete: (p) => Boolean(String(p.name || p.displayName || '').trim()),
   },
   {
     key: 'email',

@@ -9,10 +9,20 @@ import {
   linkWithPhoneNumber,
 } from 'firebase/auth';
 import { auth } from '../firebase';
+import { FEATURES } from '../config/features';
 import getAuthErrorMessage from './authErrors';
 
 export const RESEND_SECONDS = 60;
 export const OTP_LENGTH = 6;
+
+// Whether this deployment can verify phone numbers at all. Firebase's Phone
+// provider is a project-level switch (Console → Authentication → Sign-in
+// method); when it is off, `linkWithPhoneNumber` fails with
+// auth/operation-not-allowed before any SMS is sent. The UI asks this first so
+// it never offers a button that cannot work.
+export function isPhoneVerificationAvailable() {
+  return FEATURES.phoneVerification;
+}
 
 export function normalizeE164(input) {
   const cleaned = String(input || '').replace(/[^\d+]/g, '');
@@ -49,6 +59,14 @@ function toError(err) {
 export async function sendPhoneVerificationCode(phoneNumber) {
   const user = auth.currentUser;
   if (!user) throw new Error('You must be signed in to verify a phone number.');
+
+  // Refuse before touching reCAPTCHA or the provider: the request would fail
+  // with the same code, and the caller gets one honest reason either way.
+  if (!isPhoneVerificationAvailable()) {
+    const disabled = new Error(getAuthErrorMessage('auth/operation-not-allowed'));
+    disabled.code = 'auth/operation-not-allowed';
+    throw disabled;
+  }
 
   let verifier;
   try {
@@ -93,6 +111,7 @@ const phoneAuth = {
   OTP_LENGTH,
   RESEND_SECONDS,
   isRecaptchaRequired,
+  isPhoneVerificationAvailable,
 };
 
 export default phoneAuth;

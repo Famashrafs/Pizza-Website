@@ -13,6 +13,11 @@ function Login({ adminMode = false }) {
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
   const [action, setAction] = useState(null);
+  // A role mismatch is not a Firebase error, so it never reaches `authError`.
+  // Keeping it in the card (not only in a toast) is what makes an admin login
+  // attempt with a customer account say something instead of appearing to do
+  // nothing.
+  const [formError, setFormError] = useState('');
 
   const {
     login,
@@ -36,16 +41,21 @@ function Login({ adminMode = false }) {
 
     // ADMIN LOGIN
     if (adminMode) {
-      if (!isAdmin) {
-        showToast(
-          t('auth.errorCustomerAccountInAdminMode'),
-          'error'
-        );
-
-        navigate('/admin/login', { replace: true });
+      // The profile is what carries the role. If it never arrived (slow or
+      // unreachable database), the role is unknown - say that instead of
+      // silently treating the account as a customer.
+      if (!resolvedProfile) {
+        setFormError(t('auth.errorAdminAccessUnverified'));
         return;
       }
 
+      if (!isAdmin) {
+        setFormError(t('auth.errorCustomerAccountInAdminMode'));
+        showToast(t('auth.errorCustomerAccountInAdminMode'), 'error');
+        return;
+      }
+
+      setFormError('');
       showToast(t('auth.toastWelcomeBackAdmin'));
       navigate('/admin', { replace: true });
       return;
@@ -53,6 +63,7 @@ function Login({ adminMode = false }) {
 
     // CUSTOMER LOGIN
     if (isAdmin) {
+      setFormError(t('auth.errorAdminAccountInCustomerMode'));
       showToast(
         t('auth.errorAdminAccountInCustomerMode'),
         'error'
@@ -62,6 +73,7 @@ function Login({ adminMode = false }) {
       return;
     }
 
+    setFormError('');
     showToast(successMessage);
     navigate(from, { replace: true });
   };
@@ -70,6 +82,7 @@ function Login({ adminMode = false }) {
     e.preventDefault();
 
     clearError();
+    setFormError('');
     setAction('email');
 
     const result = await login(email, password, remember);
@@ -88,6 +101,7 @@ function Login({ adminMode = false }) {
 
   const handleGoogle = async () => {
     clearError();
+    setFormError('');
     setAction('google');
 
     const result = await loginWithGoogle();
@@ -133,6 +147,12 @@ function Login({ adminMode = false }) {
           </p>
         )}
 
+        {formError && (
+          <p className="auth-error" role="alert">
+            {formError}
+          </p>
+        )}
+
         <form
           className="auth-form"
           onSubmit={handleSubmit}
@@ -141,7 +161,10 @@ function Login({ adminMode = false }) {
             type="email"
             placeholder={t('auth.fieldEmail')}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (formError) setFormError('');
+            }}
             required
           />
 
@@ -149,7 +172,10 @@ function Login({ adminMode = false }) {
             type="password"
             placeholder={t('auth.fieldPassword')}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (formError) setFormError('');
+            }}
             required
           />
 

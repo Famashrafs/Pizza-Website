@@ -51,6 +51,25 @@ It runs on `http://localhost:3000`.
 
 For anything that touches Firebase, make your own Firebase project, copy `.env.example` to `.env.local` and fill in the `REACT_APP_FIREBASE_*` values. Enable Email/Password under Authentication, and Google too if you want the Google button on the login page.
 
+## Backend transports (optional)
+
+Orders can be created by three interchangeable transports: the Firebase callable in `functions/`, the Express app in `server/`, or the Cloudflare Worker in `worker/`. All three speak the same JSON contract, so `REACT_APP_API_BASE_URL` picks one and the client code does not change. Point it at `https://pizza-demo-api.famashraf9.workers.dev` for the deployed Worker, or leave it empty to use the callable.
+
+A Worker deployment needs these bindings (see `worker/README.md` and `worker/.dev.vars.example` for the full walkthrough):
+
+| Binding | Kind | Notes |
+| --- | --- | --- |
+| `CORS_ALLOWED_ORIGINS` | plain | Exact browser origins, comma-separated, no wildcards |
+| `DEMO_MODE` | plain | `true` serves the demo restaurant without a live Firestore project |
+| `FIREBASE_PROJECT_ID` | plain | Project the token is verified against |
+| `FIREBASE_WEB_API_KEY` | plain | Web API key, used to verify ID tokens |
+| `SUPABASE_URL` | plain | Order storage endpoint |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | secret | Service account, set with `wrangler secret put` |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret | Storage key, set with `wrangler secret put` |
+| `FIRESTORE_EMULATOR_HOST` | optional | Local emulator only |
+
+`CORS_ALLOWED_ORIGINS` must list exactly the approved origins: `https://pizza-website-sv2j.vercel.app` for production, plus `http://localhost:3000` and `http://127.0.0.1:3000` for local development.
+
 ## How the money part works
 
 The browser never decides a price, and it never writes an order.

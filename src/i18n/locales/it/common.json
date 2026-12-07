@@ -96,5 +96,12 @@
     "minutes_other": "{{count}} minuti",
     "toppings_one": "{{count}} extra",
     "toppings_other": "{{count}} extra"
+  },
+  "notFoundPage": {
+    "title": "Pagina non trovata",
+    "heading": "Questa pagina non è nel menù",
+    "text": "L’indirizzo che hai aperto non esiste. Forse è un link vecchio o c’è un errore di battitura.",
+    "browseMenu": "Sfoglia il menù",
+    "home": "Torna alla home"
   }
 }

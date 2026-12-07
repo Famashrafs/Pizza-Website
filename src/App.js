@@ -59,6 +59,7 @@ import Favorites from './pages/Favorites';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmation from './pages/OrderConfirmation';
+import NotFound from './pages/NotFound';
 
 // Public chrome (navbar, cart drawer, footer) is hidden inside the admin area
 // so the dashboard stays clean and focused.
@@ -230,6 +231,10 @@ function App() {
                   <Route path="analytics" element={<AdminAnalytics />} />
                   <Route path="settings" element={<AdminSettings />} />
                 </Route>
+
+                {/* Catch-all: an unknown URL gets an explanation and a way
+                    back instead of an empty page. */}
+                <Route path="*" element={<NotFound />} />
               </Routes>
               <PublicBottomChrome
                 showMoveToTop={showMoveToTop}

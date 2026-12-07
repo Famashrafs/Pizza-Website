@@ -180,6 +180,11 @@ export function CartProvider({ children }) {
     freeDelivery: totals.freeDelivery,
     tax: totals.tax,
     taxRate: totals.taxRate,
+    // The threshold the totals above were computed against, so the UI can say
+    // how far away free delivery is instead of only that it was not reached.
+    freeDeliveryThreshold: Number(
+      (settings || RESTAURANT_SETTINGS).delivery?.freeDeliveryThreshold
+    ) || 0,
     grandTotal: totals.total,
     total: totals.total,
     // mutations

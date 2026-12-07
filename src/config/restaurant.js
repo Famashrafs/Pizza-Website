@@ -38,10 +38,15 @@ export const RESTAURANT_SETTINGS = {
   // Contact and social links.
   phone: '+1 (555) 012-3456',
   email: 'orders@pizza.example',
+  // One full profile URL per network, for example
+  // https://www.instagram.com/<the restaurant's handle>. Leave a value empty
+  // and its icon is not rendered at all, which is the right default: the
+  // platform's home page is not the restaurant's profile, and a social icon
+  // that leads nowhere is worse than no icon.
   social: {
-    facebook: 'https://facebook.com',
-    instagram: 'https://instagram.com',
-    x: 'https://x.com',
+    facebook: '',
+    instagram: '',
+    x: '',
   },
 
   // Locale and language options. Keep the currently enabled languages unchanged.

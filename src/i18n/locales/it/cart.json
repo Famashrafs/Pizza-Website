@@ -44,5 +44,8 @@
   "toastPromoInvalid": "Il codice promozionale non è valido.",
   "toastNoOptionsToEdit": "Questo articolo non ha opzioni da modificare.",
   "toastInvalidConfiguration": "Questa configurazione non è valida.",
-  "toastUpdated": "{{name}} aggiornato."
+  "toastUpdated": "{{name}} aggiornato.",
+  "promoPlaceholder": "Inserisci il codice",
+  "freeDeliveryHint": "Ti mancano {{amount}} per la consegna gratuita",
+  "freeDeliveryUnlocked": "Consegna gratuita sbloccata"
 }

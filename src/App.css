@@ -4501,7 +4501,41 @@ textarea::placeholder {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   gap: 0;
+  /* The row only works while it has room for every step. Below that the
+     container query further down stacks the steps instead of clipping them. */
   overflow-x: auto;
+}
+
+/* The tracker is laid out from the width it actually gets, not the viewport:
+   the confirmation card is ~540px wide on a desktop screen while the tracking
+   page is much wider, so a media query would get one of them wrong. */
+.confirmation-tracker,
+.order-detail {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .order-tracker {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .order-tracker-step {
+    min-width: 0;
+    padding: 16px 18px;
+  }
+
+  /* Connector: a horizontal rule between stacked steps instead of the
+     vertical divider that separated columns. */
+  .order-tracker-step:not(:last-child)::after {
+    right: auto;
+    left: 18px;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: calc(100% - 36px);
+    height: 1px;
+  }
 }
 
 .order-tracker-step {
@@ -6635,4 +6669,146 @@ textarea::placeholder {
   .dash-payment-card {
     padding: 14px;
   }
+}
+
+/* Confirmation state of the contact form.
+   The site has no contact backend, so submitting hands the message to the
+   visitor's mail app. This panel is what stays on screen afterwards: it says
+   what happened and keeps the email and phone routes one click away. */
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-sent-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-primary, var(--ink));
+}
+
+.contact-sent-text {
+  margin: 0;
+  color: var(--text-muted, var(--muted));
+  line-height: 1.6;
+}
+
+.contact-sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-strong);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contact-link-btn:hover,
+.contact-link-btn:focus-visible {
+  color: var(--primary);
+}
+
+/* Not-found page: the chef is the hero, the 404 is big type under him, then
+   the message and the two ways back. Same ink line art as the rest of the site. */
+.landing-page--compact {
+  padding: clamp(70px, 11vh, 110px) 0 clamp(40px, 6vh, 60px);
+}
+
+.not-found-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 620px;
+  margin: clamp(18px, 3vh, 36px) auto clamp(32px, 6vh, 64px);
+  padding: 0 24px;
+}
+
+.not-found-chef {
+  height: 340px;
+  width: auto;
+  flex: none;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.not-found-code {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  color: var(--primary-strong);
+}
+
+.not-found-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  color: var(--text-primary, var(--ink));
+}
+
+.not-found-text {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.not-found-path {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--primary);
+  word-break: break-all;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+@media (max-width: 480px) {
+  .not-found-chef {
+    height: 240px;
+    width: auto;
+  }
+
+  .not-found-actions {
+    width: 100%;
+  }
+
+  .not-found-actions > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Cart drawer summary: the same lines as the cart page, plus how far the
+   basket is from free delivery. */
+.cart-drawer-row--discount {
+  color: var(--success, #2e7d32);
+}
+
+.cart-drawer-hint {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cart-drawer-hint--free {
+  color: var(--success, #2e7d32);
 }

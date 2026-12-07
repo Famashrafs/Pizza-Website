@@ -8,6 +8,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../i18n/format';
+import { cartLineName, cartLineOptionLabels } from '../utils/cartLineLabels';
 
 function CartLine({
   item,
@@ -19,22 +20,24 @@ function CartLine({
   editing = false,
 }) {
   const { t, i18n } = useTranslation();
-  const optionSummary = [item.size, item.crust].filter(Boolean).join(' · ');
-  const toppingSummary = (item.toppings || []).join(', ');
+  const labels = cartLineOptionLabels(item, i18n.language);
+  const displayName = cartLineName(item);
+  const optionSummary = [labels.size, labels.crust].filter(Boolean).join(' · ');
+  const toppingSummary = labels.toppings.join(', ');
   const configurable = Boolean(onEdit);
 
   return (
     <div className={`cart-line cart-line--${variant}`}>
-      <img className="cart-line-img" src={item.image} alt={item.name} />
+      <img className="cart-line-img" src={item.image} alt={displayName} />
 
       <div className="cart-line-body">
         <div className="cart-line-head">
-          <h4>{item.name}</h4>
+          <h4>{displayName}</h4>
           <button
             type="button"
             className="cart-line-remove"
             onClick={() => onRemove?.(item)}
-            aria-label={t('cart.ariaRemoveItem', { name: item.name })}
+            aria-label={t('cart.ariaRemoveItem', { name: displayName })}
           >
             <FontAwesomeIcon icon={faTrashCan} />
             <span>{t('common.actions.remove')}</span>
@@ -68,7 +71,7 @@ function CartLine({
               type="button"
               onClick={() => onDecrease?.(item)}
               disabled={item.qty <= 1}
-              aria-label={t('cart.ariaDecreaseQty', { name: item.name })}
+              aria-label={t('cart.ariaDecreaseQty', { name: displayName })}
             >
               <FontAwesomeIcon icon={faMinus} />
             </button>
@@ -76,7 +79,7 @@ function CartLine({
             <button
               type="button"
               onClick={() => onIncrease?.(item)}
-              aria-label={t('cart.ariaIncreaseQty', { name: item.name })}
+              aria-label={t('cart.ariaIncreaseQty', { name: displayName })}
             >
               <FontAwesomeIcon icon={faPlus} />
             </button>

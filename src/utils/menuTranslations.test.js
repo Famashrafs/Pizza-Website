@@ -187,7 +187,12 @@ describe('storefront display fallbacks', () => {
     expect(
       localizedCategoryName({ name: 'Pizza', translations: { ar: { name: 'بيتزا' } } }, 'ar')
     ).toBe('بيتزا');
-    expect(localizedCategoryName({ name: 'Pizza' }, 'ar')).toBe('Pizza');
+    // A fixed category name with no stored translation still localizes: the
+    // category set is closed, so its labels ship with the app.
+    expect(localizedCategoryName({ name: 'Pizza' }, 'ar')).toBe('بيتزا');
+    expect(localizedCategoryName({ name: 'Appetizers' }, 'ar')).toBe('مقبلات');
+    // A category added later has no built-in label and keeps its own name.
+    expect(localizedCategoryName({ name: 'Sushi' }, 'ar')).toBe('Sushi');
   });
 
   it('localizes size/crust labels and topping names by option id', () => {
@@ -211,9 +216,13 @@ describe('storefront display fallbacks', () => {
     expect(
       localizedOptionLabel(product, 'sizes', { id: 'size-small', label: 'Small' }, 'en')
     ).toBe('Small');
+    // Seeded option ids carry a built-in label; anything else keeps its own.
     expect(
       localizedOptionLabel(product, 'sizes', { id: 'size-large', label: 'Large' }, 'ar')
-    ).toBe('Large');
+    ).toBe('كبير');
+    expect(
+      localizedOptionLabel(product, 'sizes', { id: 'size-family', label: 'Family' }, 'ar')
+    ).toBe('Family');
     expect(localizedOptionLabel(product, 'sizes', null, 'ar')).toBe('');
   });
 

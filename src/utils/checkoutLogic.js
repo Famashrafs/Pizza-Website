@@ -157,6 +157,7 @@ export function createEmptyCustomer(user, profile) {
 export function createEmptyAddress() {
   return {
     street: '',
+    area: '',
     building: '',
     apartment: '',
     floor: '',
@@ -208,6 +209,7 @@ export function formatAddress(address = {}) {
     address.building ? `Bldg ${address.building}` : '',
     address.apartment ? `Apt ${address.apartment}` : '',
     address.floor ? `Floor ${address.floor}` : '',
+    address.area,
     address.city,
     address.landmark ? `Near ${address.landmark}` : '',
   ]

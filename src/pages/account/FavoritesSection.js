@@ -8,6 +8,7 @@ import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import SectionTitle from '../../components/account/SectionTitle';
 import { fetchProducts } from '../../services/menuService';
+import { favoriteToCartItem } from '../../utils/favorites';
 import { formatMoney } from '../../i18n/format';
 
 function FavoritesSection() {
@@ -39,8 +40,15 @@ function FavoritesSection() {
   };
 
   const handleAddToCart = (fav) => {
-    addItem(fav);
-    showToast(t('account.toastFavoriteAddedToCart', { name: fav.name }));
+    // The saved favorite has no productId; resolve it against the live menu so
+    // the cart line can be repriced and ordered.
+    const { status, item } = favoriteToCartItem(fav, products);
+    if (status === 'ok') {
+      addItem(item);
+      showToast(t('account.toastFavoriteAddedToCart', { name: fav.name }));
+      return;
+    }
+    showToast(t('account.toastFavoriteUnavailable'), 'error');
   };
 
   const handleRemove = (fav) => {

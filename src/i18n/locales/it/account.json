@@ -188,6 +188,7 @@
   "ariaRemoveFromFavorites": "Rimuovi {{name}} dai preferiti",
   "toastFavoriteAddedToCart": "{{name}} aggiunto al carrello.",
   "toastFavoriteRemoved": "{{name}} rimosso dai preferiti.",
+  "toastFavoriteUnavailable": "Questo articolo non è più nel menù.",
   "ordersSubtitle": "Segui, ripeti o annulla i tuoi ordini passati",
   "ordersLoadError": "Si è verificato un errore durante il caricamento degli ordini.",
   "noOrdersYet": "Ancora nessun ordine.",

@@ -19,6 +19,22 @@ describe('restaurant configuration foundation', () => {
     expect(RESTAURANT_ID).toBe('restaurant-pizza-demo');
   });
 
+  // A social icon has to lead to the restaurant's own profile. The platform's
+  // home page, or a half-typed URL, is a dead end for a visitor, so either the
+  // value is a full profile URL or it is empty and the icon is not rendered.
+  it('keeps every social link either empty or a full profile URL', () => {
+    Object.entries(RESTAURANT_SETTINGS.social).forEach(([network, href]) => {
+      if (!href) return;
+      expect({ network, href }).toEqual({
+        network,
+        href: expect.stringMatching(/^https:\/\/[^/]+\/./),
+      });
+      expect(new URL(href).hostname).not.toMatch(
+        /^(www\.)?(facebook|instagram|x|twitter)\.com$/
+      );
+    });
+  });
+
   it('exposes branding, social, locale, theme, fulfillment and payment defaults', () => {
     expect(RESTAURANT_SETTINGS).toEqual(
       expect.objectContaining({

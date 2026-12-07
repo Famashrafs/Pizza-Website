@@ -44,6 +44,17 @@ function AddressForm({ address, onChange, errors = {}, showSave = false, saveAdd
           placeholder={t('checkout.placeholderFloor', { defaultValue: '3rd floor' })}
         />
         <FormField
+          id="area"
+          label={t('checkout.fieldArea', { defaultValue: 'Area' })}
+          value={address.area}
+          onChange={(value) => onChange('area', value)}
+          autoComplete="address-level3"
+          placeholder={t('checkout.placeholderArea', { defaultValue: 'Neighbourhood or area' })}
+        />
+      </div>
+
+      <div className="checkout-field-row">
+        <FormField
           id="city"
           label={t('checkout.fieldCity', { defaultValue: 'City' })}
           value={address.city}

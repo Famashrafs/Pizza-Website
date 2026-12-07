@@ -8,6 +8,8 @@
   "orderNow": "Order now",
   "toastAddedToCart": "{{name}} added to cart.",
   "toastRemovedFromFavorites": "Removed from favorites.",
+  "toastFavoriteUnavailable": "That item is no longer on the menu.",
+  "toastItemUnavailable": "{{name}} is not available right now.",
   "heroTitleStart": "Real dough.",
   "heroTitleAccent": "Real fire.",
   "heroTitleEnd": "Real fast.",
@@ -110,9 +112,13 @@
   "errorEmail": "Enter a valid email address.",
   "errorSubject": "Add a short subject.",
   "errorMessage": "Write us a message.",
-  "contactSuccessToast": "Thanks for reaching out — we’ll reply within one business day.",
   "favoritesTitle": "FAVORITES",
   "favoritesEmptyTitle": "No favorites yet",
   "favoritesEmptyText": "Tap the heart on any dish to save it here.",
-  "ariaRemoveFromFavorites": "Remove {{name}} from favorites"
+  "ariaRemoveFromFavorites": "Remove {{name}} from favorites",
+  "contactSentTitle": "Your message is ready to send",
+  "contactSentText": "We opened your email app with the message filled in — press send there. If nothing opened, email us at {{email}} or call {{phone}}.",
+  "contactOpenMail": "Open it again",
+  "contactCallUs": "Call us",
+  "contactWriteAnother": "Write another message"
 }

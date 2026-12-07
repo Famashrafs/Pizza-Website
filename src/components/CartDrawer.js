@@ -5,7 +5,7 @@ import { faXmark, faCartShopping } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { formatMoney } from '../i18n/format';
+import { formatMoney, isolateDirection } from '../i18n/format';
 import CartLine from './CartLine';
 import CartItemEditor from './CartItemEditor';
 
@@ -19,6 +19,13 @@ function CartDrawer() {
     count,
     subtotal,
     grandTotal,
+    discount,
+    promoCode,
+    deliveryFee,
+    freeDelivery,
+    freeDeliveryThreshold,
+    tax,
+    taxRate,
     isDrawerOpen,
     closeDrawer,
     updateQty,
@@ -150,6 +157,52 @@ function CartDrawer() {
                 <span>{t('cart.subtotal')}</span>
                 <span>{formatMoney(subtotal, i18n.language)}</span>
               </div>
+              {discount > 0 && (
+                <div className="cart-drawer-row cart-drawer-row--discount">
+                  <span>
+                    {promoCode
+                      ? t('cart.discountWithCode', { code: promoCode })
+                      : t('cart.discount')}
+                  </span>
+                  <span>
+                    {t('cart.negativeAmount', {
+                      amount: formatMoney(discount, i18n.language),
+                    })}
+                  </span>
+                </div>
+              )}
+              <div className="cart-drawer-row">
+                <span>{t('cart.deliveryFee')}</span>
+                <span>
+                  {freeDelivery
+                    ? t('cart.free')
+                    : formatMoney(deliveryFee, i18n.language)}
+                </span>
+              </div>
+              <div className="cart-drawer-row">
+                <span>{t('cart.tax', { rate: Math.round((taxRate || 0) * 100) })}</span>
+                <span>{formatMoney(tax, i18n.language)}</span>
+              </div>
+              {freeDeliveryThreshold > 0 && (
+                <p
+                  className={
+                    freeDelivery
+                      ? 'cart-drawer-hint cart-drawer-hint--free'
+                      : 'cart-drawer-hint'
+                  }
+                >
+                  {freeDelivery
+                    ? t('cart.freeDeliveryUnlocked')
+                    : t('cart.freeDeliveryHint', {
+                        amount: isolateDirection(
+                          formatMoney(
+                            Math.max(0, freeDeliveryThreshold - subtotal),
+                            i18n.language
+                          )
+                        ),
+                      })}
+                </p>
+              )}
               <div className="cart-drawer-row cart-drawer-row--total">
                 <span>{t('cart.total')}</span>
                 <span>{formatMoney(grandTotal, i18n.language)}</span>

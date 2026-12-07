@@ -96,5 +96,12 @@
     "minutes_other": "{{count}} minutes",
     "toppings_one": "{{count}} topping",
     "toppings_other": "{{count}} toppings"
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "heading": "This page is not on the menu",
+    "text": "The address you opened does not exist. It may be an old link, or a typo.",
+    "browseMenu": "Browse the menu",
+    "home": "Back to home"
   }
 }

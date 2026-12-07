@@ -6715,3 +6715,119 @@ textarea::placeholder {
 .contact-link-btn:focus-visible {
   color: var(--primary);
 }
+
+/* Not-found card: the pizza icon, the 404 and a small sad chef in one row.
+   The row uses flex so it mirrors on its own in RTL; the drawing itself is not
+   flipped, because a face should not be. */
+.not-found-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.not-found-pizza {
+  margin: 0;
+}
+
+.not-found-code {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.not-found-chef {
+  width: 54px;
+  height: 54px;
+  flex: none;
+}
+
+.not-found-chef .chef-hat circle,
+.not-found-chef .chef-hat rect {
+  fill: var(--surface, #fff);
+  stroke: var(--ink-soft);
+  stroke-width: 1.3;
+}
+
+.not-found-chef .chef-face {
+  fill: var(--not-found-face, #f2c9a0);
+  stroke: var(--ink-soft);
+  stroke-width: 1.3;
+}
+
+.not-found-chef .chef-ink {
+  fill: var(--ink);
+}
+
+.not-found-chef .chef-mouth,
+.not-found-chef .chef-brow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.not-found-chef .chef-brow {
+  stroke-width: 1.6;
+}
+
+.not-found-chef .chef-tear {
+  fill: var(--not-found-tear, #6cc4e8);
+  opacity: 0;
+}
+
+/* Motion: a slow bob on the whole chef and one tear that falls now and then.
+   Both are off for anyone who asked for reduced motion. */
+.not-found-chef .chef-bob {
+  animation: not-found-bob 4.5s ease-in-out infinite;
+  transform-origin: 28px 44px;
+}
+
+.not-found-chef .chef-tear {
+  animation: not-found-tear 6s ease-in infinite;
+}
+
+@keyframes not-found-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes not-found-tear {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-chef .chef-bob,
+  .not-found-chef .chef-tear {
+    animation: none;
+  }
+
+  .not-found-chef .chef-tear {
+    opacity: 0;
+  }
+}

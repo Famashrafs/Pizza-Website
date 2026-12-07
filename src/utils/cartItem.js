@@ -161,11 +161,16 @@ export function createCartItem(product, config = {}) {
   return {
     id: `${product.id}__${configKey}`,
     productId: product.id,
+    // `name` keeps the options in it for anything that shows one string (order
+    // history, toasts); `productName` is the bare name, so the cart can show the
+    // translated option labels on their own line instead.
     name: `${product.name}${optionNames.length ? ` (${optionNames.join(', ')})` : ''}`,
+    productName: product.name,
     price: unitPrice,
     unitPrice,
     image: product.image,
     size: size ? size.label : null,
+    sizeId: size ? size.id : null,
     crust: crust ? crust.label : null,
     toppings: toppingNames,
     desc,
@@ -187,6 +192,7 @@ export function createSimpleCartItem(product) {
     id: product.id,
     productId: product.id,
     name: product.name,
+    productName: product.name,
     price: unitPrice,
     unitPrice,
     image: product.image,

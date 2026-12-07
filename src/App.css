@@ -4501,7 +4501,41 @@ textarea::placeholder {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   gap: 0;
+  /* The row only works while it has room for every step. Below that the
+     container query further down stacks the steps instead of clipping them. */
   overflow-x: auto;
+}
+
+/* The tracker is laid out from the width it actually gets, not the viewport:
+   the confirmation card is ~540px wide on a desktop screen while the tracking
+   page is much wider, so a media query would get one of them wrong. */
+.confirmation-tracker,
+.order-detail {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .order-tracker {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .order-tracker-step {
+    min-width: 0;
+    padding: 16px 18px;
+  }
+
+  /* Connector: a horizontal rule between stacked steps instead of the
+     vertical divider that separated columns. */
+  .order-tracker-step:not(:last-child)::after {
+    right: auto;
+    left: 18px;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: calc(100% - 36px);
+    height: 1px;
+  }
 }
 
 .order-tracker-step {

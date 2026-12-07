@@ -8,6 +8,8 @@
   "orderNow": "Ordina ora",
   "toastAddedToCart": "{{name}} aggiunto al carrello.",
   "toastRemovedFromFavorites": "Rimosso dai preferiti.",
+  "toastFavoriteUnavailable": "Questo articolo non è più nel menù.",
+  "toastItemUnavailable": "{{name}} non è disponibile in questo momento.",
   "heroTitleStart": "Impasto vero.",
   "heroTitleAccent": "Fuoco vero.",
   "heroTitleEnd": "Velocissimo.",

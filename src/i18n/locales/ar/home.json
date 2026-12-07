@@ -8,6 +8,8 @@
   "orderNow": "اطلب الآن",
   "toastAddedToCart": "تمت إضافة {{name}} إلى السلة.",
   "toastRemovedFromFavorites": "تمت الإزالة من المفضلة.",
+  "toastFavoriteUnavailable": "الصنف ده مش موجود في القائمة خلاص.",
+  "toastItemUnavailable": "{{name}} مش متاح دلوقتي.",
   "heroTitleStart": "عجينة حقيقية.",
   "heroTitleAccent": "نار حقيقية.",
   "heroTitleEnd": "وبسرعة.",

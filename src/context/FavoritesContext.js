@@ -28,7 +28,18 @@ export function FavoritesProvider({ children }) {
       const exists = prev.some((fav) => fav.id === item.id);
       const next = exists
         ? prev.filter((fav) => fav.id !== item.id)
-        : [{ id: item.id, name: item.name, price: item.price, image: item.image }, ...prev];
+        : [
+            {
+              // `productId` is what the cart and the order backend use to
+              // resolve the line; the rest is display-only.
+              id: item.id,
+              productId: item.productId || item.id,
+              name: item.name,
+              price: item.price,
+              image: item.image,
+            },
+            ...prev,
+          ];
       saveFavorites(key, next);
       return next;
     });

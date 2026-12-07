@@ -192,6 +192,7 @@
   "ariaRemoveFromFavorites": "إزالة {{name}} من المفضلة",
   "toastFavoriteAddedToCart": "تمت إضافة {{name}} إلى السلة.",
   "toastFavoriteRemoved": "تمت إزالة {{name}} من المفضلة.",
+  "toastFavoriteUnavailable": "الصنف ده مش موجود في القائمة خلاص.",
   "ordersSubtitle": "تابع طلباتك السابقة أو أعد طلبها أو ألغِها",
   "ordersLoadError": "حدث خطأ أثناء تحميل طلباتك.",
   "noOrdersYet": "لا توجد طلبات بعد.",

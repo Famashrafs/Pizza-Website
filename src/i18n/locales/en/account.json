@@ -188,6 +188,7 @@
   "ariaRemoveFromFavorites": "Remove {{name}} from favorites",
   "toastFavoriteAddedToCart": "{{name}} added to cart.",
   "toastFavoriteRemoved": "{{name}} removed from favorites.",
+  "toastFavoriteUnavailable": "That item is no longer on the menu.",
   "ordersSubtitle": "Track, reorder or cancel your past orders",
   "ordersLoadError": "Something went wrong loading your orders.",
   "noOrdersYet": "No orders yet.",

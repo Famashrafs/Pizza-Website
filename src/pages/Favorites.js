@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-solid-svg-icons';
@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { useFavorites } from '../context/FavoritesContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import { fetchProducts } from '../services/menuService';
+import { favoriteToCartItem } from '../utils/favorites';
 import { formatMoney } from '../i18n/format';
 
 function Favorites() {
@@ -15,9 +17,36 @@ function Favorites() {
   const { addItem } = useCart();
   const { showToast } = useToast();
 
+  // Ordering from a favorite needs the live product, not the saved card: the
+  // cart line must carry a productId the backend can resolve.
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchProducts()
+      .then((all) => {
+        if (mounted) setProducts(all);
+      })
+      .catch(() => {
+        /* the favorites still render; ordering says the item is unavailable */
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const handleAddToCart = (fav) => {
-    addItem(fav);
-    showToast(t('toastAddedToCart', { ns: 'home', name: fav.name }));
+    const { status, item } = favoriteToCartItem(fav, products);
+    if (status === 'ok') {
+      addItem(item);
+      showToast(t('toastAddedToCart', { ns: 'home', name: fav.name }));
+      return;
+    }
+    if (status === 'unavailable') {
+      showToast(t('toastItemUnavailable', { ns: 'home', name: fav.name }), 'error');
+      return;
+    }
+    showToast(t('toastFavoriteUnavailable', { ns: 'home' }), 'error');
   };
 
   const handleRemove = (fav) => {

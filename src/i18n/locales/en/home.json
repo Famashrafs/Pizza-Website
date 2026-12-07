@@ -8,6 +8,8 @@
   "orderNow": "Order now",
   "toastAddedToCart": "{{name}} added to cart.",
   "toastRemovedFromFavorites": "Removed from favorites.",
+  "toastFavoriteUnavailable": "That item is no longer on the menu.",
+  "toastItemUnavailable": "{{name}} is not available right now.",
   "heroTitleStart": "Real dough.",
   "heroTitleAccent": "Real fire.",
   "heroTitleEnd": "Real fast.",

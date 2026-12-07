@@ -112,9 +112,13 @@
   "errorEmail": "Inserisci un indirizzo e-mail valido.",
   "errorSubject": "Aggiungi un oggetto breve.",
   "errorMessage": "Scrivici un messaggio.",
-  "contactSuccessToast": "Grazie per averci contattato: risponderemo entro un giorno lavorativo.",
   "favoritesTitle": "PREFERITI",
   "favoritesEmptyTitle": "Ancora nessun preferito",
   "favoritesEmptyText": "Tocca il cuore su un piatto per salvarlo qui.",
-  "ariaRemoveFromFavorites": "Rimuovi {{name}} dai preferiti"
+  "ariaRemoveFromFavorites": "Rimuovi {{name}} dai preferiti",
+  "contactSentTitle": "Il messaggio è pronto da inviare",
+  "contactSentText": "Abbiamo aperto la tua app di posta con il messaggio già scritto: premi invia da lì. Se non si è aperta, scrivici a {{email}} o chiamaci allo {{phone}}.",
+  "contactOpenMail": "Aprilo di nuovo",
+  "contactCallUs": "Chiamaci",
+  "contactWriteAnother": "Scrivi un altro messaggio"
 }

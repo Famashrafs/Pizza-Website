@@ -112,9 +112,13 @@
   "errorEmail": "أدخل بريدًا إلكترونيًا صحيحًا.",
   "errorSubject": "أضف موضوعًا قصيرًا.",
   "errorMessage": "اكتب لنا رسالة.",
-  "contactSuccessToast": "شكرًا لتواصلك معنا — سنرد خلال يوم عمل واحد.",
   "favoritesTitle": "المفضلة",
   "favoritesEmptyTitle": "لا توجد مفضلة بعد",
   "favoritesEmptyText": "اضغط على القلب في أي طبق لحفظه هنا.",
-  "ariaRemoveFromFavorites": "إزالة {{name}} من المفضلة"
+  "ariaRemoveFromFavorites": "إزالة {{name}} من المفضلة",
+  "contactSentTitle": "رسالتك جاهزة للإرسال",
+  "contactSentText": "فتحنا تطبيق البريد عندك والرسالة مكتوبة فيه — اضغط إرسال من هناك. لو مفتحش، ابعتلنا على {{email}} أو اتصل على {{phone}}.",
+  "contactOpenMail": "افتحه تاني",
+  "contactCallUs": "اتصل بنا",
+  "contactWriteAnother": "اكتب رسالة تانية"
 }

@@ -9,7 +9,7 @@ import {
   faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons';
 import { RESTAURANT_SETTINGS } from '../config/restaurant';
-import { useToast } from '../context/ToastContext';
+import { buildContactMailto, buildTelHref } from '../utils/contactMailto';
 
 const INITIAL_FORM = {
   name: '',
@@ -22,7 +22,9 @@ function ContactPage() {
   const { t } = useTranslation();
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const { showToast } = useToast();
+  // Holds the composed mailto: link once the visitor submits, which is what
+  // puts the page into its confirmation state.
+  const [sentMailto, setSentMailto] = useState(null);
 
   const CONTACT_DETAILS = [
     {
@@ -54,8 +56,21 @@ function ContactPage() {
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    showToast(t('contactSuccessToast', { ns: 'home' }));
+    const href = buildContactMailto(form, RESTAURANT_SETTINGS.email);
+    setSentMailto(href);
+    // There is no backend behind this form: the visitor's mail app is the
+    // delivery route, so hand the message over immediately.
+    try {
+      window.location.href = href;
+    } catch (_) {
+      /* the panel's link is the fallback when the mail app cannot be opened */
+    }
+  };
+
+  const writeAnother = () => {
+    setSentMailto(null);
     setForm(INITIAL_FORM);
+    setErrors({});
   };
 
   return (
@@ -88,6 +103,29 @@ function ContactPage() {
               </figure>
             </div>
 
+            {sentMailto ? (
+              <div className="contact-form contact-card contact-sent" role="status">
+                <h3 className="contact-sent-title">{t('contactSentTitle', { ns: 'home' })}</h3>
+                <p className="contact-sent-text">
+                  {t('contactSentText', {
+                    ns: 'home',
+                    email: RESTAURANT_SETTINGS.email,
+                    phone: RESTAURANT_SETTINGS.phone,
+                  })}
+                </p>
+                <div className="contact-sent-actions">
+                  <a className="contact-btn" href={sentMailto}>
+                    <FontAwesomeIcon icon={faPaperPlane} /> {t('contactOpenMail', { ns: 'home' })}
+                  </a>
+                  <a className="menu-btn" href={buildTelHref(RESTAURANT_SETTINGS.phone)}>
+                    <FontAwesomeIcon icon={faPhone} /> {t('contactCallUs', { ns: 'home' })}
+                  </a>
+                </div>
+                <button type="button" className="contact-link-btn" onClick={writeAnother}>
+                  {t('contactWriteAnother', { ns: 'home' })}
+                </button>
+              </div>
+            ) : (
             <form className="contact-form contact-card" onSubmit={handleSubmit} noValidate>
               <div className="field-row">
                 <div className="field">
@@ -148,6 +186,7 @@ function ContactPage() {
                 {t('contactHint', { ns: 'home', phone: RESTAURANT_SETTINGS.phone })}
               </p>
             </form>
+            )}
           </div>
         </div>
       </section>

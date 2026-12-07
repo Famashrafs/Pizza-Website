@@ -6670,3 +6670,48 @@ textarea::placeholder {
     padding: 14px;
   }
 }
+
+/* Confirmation state of the contact form.
+   The site has no contact backend, so submitting hands the message to the
+   visitor's mail app. This panel is what stays on screen afterwards: it says
+   what happened and keeps the email and phone routes one click away. */
+.contact-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-sent-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-primary, var(--ink));
+}
+
+.contact-sent-text {
+  margin: 0;
+  color: var(--text-muted, var(--muted));
+  line-height: 1.6;
+}
+
+.contact-sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-strong);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contact-link-btn:hover,
+.contact-link-btn:focus-visible {
+  color: var(--primary);
+}

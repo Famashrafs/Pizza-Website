@@ -6831,3 +6831,20 @@ textarea::placeholder {
     opacity: 0;
   }
 }
+
+/* Cart drawer summary: the same lines as the cart page, plus how far the
+   basket is from free delivery. */
+.cart-drawer-row--discount {
+  color: var(--success, #2e7d32);
+}
+
+.cart-drawer-hint {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cart-drawer-hint--free {
+  color: var(--success, #2e7d32);
+}

@@ -158,7 +158,7 @@ function CartPage() {
                 id="promo-code"
                 type="text"
                 value={promoInput}
-                placeholder="PIZZA10"
+                placeholder={t('cart.promoPlaceholder')}
                 onChange={(event) => setPromoInput(event.target.value)}
               />
               <button type="submit">{t('common.actions.apply')}</button>

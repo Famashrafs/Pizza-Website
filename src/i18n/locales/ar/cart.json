@@ -48,5 +48,8 @@
   "toastPromoInvalid": "رمز الخصم غير صالح.",
   "toastNoOptionsToEdit": "لا توجد خيارات لتعديل هذا الصنف.",
   "toastInvalidConfiguration": "هذا التكوين غير صالح.",
-  "toastUpdated": "تم تحديث {{name}}."
+  "toastUpdated": "تم تحديث {{name}}.",
+  "promoPlaceholder": "اكتب الكود",
+  "freeDeliveryHint": "باقي {{amount}} وتحصل على توصيل مجاني",
+  "freeDeliveryUnlocked": "حصلت على توصيل مجاني"
 }

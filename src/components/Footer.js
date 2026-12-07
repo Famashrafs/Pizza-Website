@@ -13,6 +13,7 @@ import {
   faLocationDot,
 } from '@fortawesome/free-solid-svg-icons';
 import { RESTAURANT_SETTINGS } from '../config/restaurant';
+import { isolateDirection } from '../i18n/format';
 import { BrandMark, BrandName } from './RestaurantBrand';
 import { useTranslation } from 'react-i18next';
 
@@ -111,12 +112,12 @@ function Footer() {
             <ul className="footer-contact">
               <li>
                 <FontAwesomeIcon icon={faLocationDot} />
-                <span>{RESTAURANT_SETTINGS.pickup.address}</span>
+                <span>{isolateDirection(RESTAURANT_SETTINGS.pickup.address)}</span>
               </li>
               <li>
                 <FontAwesomeIcon icon={faPhone} />
                 <a href={`tel:${RESTAURANT_SETTINGS.phone.replace(/[^+\d]/g, '')}`}>
-                  {RESTAURANT_SETTINGS.phone}
+                  {isolateDirection(RESTAURANT_SETTINGS.phone)}
                 </a>
               </li>
               <li>
@@ -127,7 +128,7 @@ function Footer() {
               </li>
               <li>
                 <FontAwesomeIcon icon={faClock} />
-                <span>{RESTAURANT_SETTINGS.pickup.hours}</span>
+                <span>{isolateDirection(RESTAURANT_SETTINGS.pickup.hours)}</span>
               </li>
             </ul>
           </div>

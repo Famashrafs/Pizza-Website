@@ -3932,7 +3932,10 @@ textarea::placeholder {
 
 .choice-card-badge {
   display: inline-block;
-  margin-left: 8px;
+  /* Logical margin: the badge follows the label in reading order, so in an RTL
+     card it sits to the LEFT of the text and still needs its gap there.
+     A physical margin-left glued it to the label ("بطاقةقريبًا"). */
+  margin-inline-start: 8px;
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-size: 10.5px;

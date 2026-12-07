@@ -13,6 +13,7 @@ import { useToast } from '../../context/ToastContext';
 import {
   sendPhoneVerificationCode,
   confirmPhoneVerificationCode,
+  isPhoneVerificationAvailable,
   normalizeE164,
   maskPhone,
   OTP_LENGTH,
@@ -145,6 +146,29 @@ function PhoneVerification({ account, onVerified }) {
   };
 
   const maskedInput = maskPhone(phone);
+
+  // Firebase's Phone provider is a Console-side switch this repository cannot
+  // flip. While it is off, every "send code" would fail with
+  // auth/operation-not-allowed, so the section states that instead of offering
+  // a button that cannot work. A number verified earlier still shows as
+  // verified.
+  if (!isVerified && !isPhoneVerificationAvailable()) {
+    return (
+      <div className="dash-phone">
+        <div className="dash-phone-status">
+          <FontAwesomeIcon icon={faPhone} />
+          <div>
+            <p className="dash-phone-value">
+              {displayedPhone || t('account.noPhoneOnFile')}
+            </p>
+            <p className="dash-phone-verified">
+              {t('account.phoneVerifyUnavailable')}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="dash-phone">

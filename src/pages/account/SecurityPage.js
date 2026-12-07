@@ -7,6 +7,7 @@ import SectionTitle from '../../components/account/SectionTitle';
 import PhoneVerification from '../../components/account/PhoneVerification';
 import PasswordChangeForm from '../../components/account/PasswordChangeForm';
 import DangerZone from '../../components/account/DangerZone';
+import { isPhoneVerificationAvailable } from '../../services/phoneAuth';
 
 function SecurityPage() {
   const { t } = useTranslation();
@@ -25,7 +26,11 @@ function SecurityPage() {
             <FontAwesomeIcon icon={faPhone} /> {t('account.phoneNumberTitle')}
           </h3>
         </div>
-        <p className="dash-card-sub">{t('account.phoneVerifyInfo')}</p>
+        <p className="dash-card-sub">
+          {isPhoneVerificationAvailable()
+            ? t('account.phoneVerifyInfo')
+            : t('account.phoneVerifyUnavailable')}
+        </p>
         <PhoneVerification account={account} />
       </section>
 

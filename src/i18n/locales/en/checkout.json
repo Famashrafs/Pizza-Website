@@ -118,6 +118,7 @@
   "orderProgress": "Order progress",
   "continueShopping": "Continue Shopping",
   "trackOrder": "Track Order",
+  "guestTrackingNote": "You can follow this order from this device at any time.",
   "viewOrders": "View Orders",
   "loadingOrder": "Loading your order…",
   "loadErrorTitle": "Something went wrong",

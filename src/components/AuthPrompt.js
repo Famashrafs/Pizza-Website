@@ -20,10 +20,10 @@ function AuthPrompt({ title, message, fullPage }) {
           {message || t('auth.promptSignInRequiredText')}
         </p>
         <div className="auth-prompt-actions">
-          <Link to="/login" state={{ from }} className="contact-btn">
+          <Link to="/login/customer" state={{ from }} className="contact-btn">
             {t('auth.buttonLogIn')}
           </Link>
-          <Link to="/register" className="menu-btn">
+          <Link to="/register/customer" className="menu-btn">
             {t('auth.createAccount')}
           </Link>
         </div>

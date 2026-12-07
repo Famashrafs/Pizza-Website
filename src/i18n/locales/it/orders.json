@@ -3,6 +3,8 @@
   "trackTitle": "TRACCIA L'ORDINE",
   "orderTitle": "ORDINE",
   "errorTitle": "Qualcosa è andato storto",
+  "trackSignInTitle": "Accedi per seguire questo ordine",
+  "trackSignInText": "Gli ordini come ospite si seguono dal dispositivo con cui sono stati effettuati. Accedi con il tuo account o apri il link di tracciamento da quel dispositivo.",
   "notFoundTitle": "Ordine non trovato",
   "notFoundText": "Non abbiamo trovato questo ordine sul tuo account.",
   "emptyTitle": "Non hai ancora ordinato.",

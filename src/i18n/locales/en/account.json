@@ -84,6 +84,8 @@
   "securitySubtitle": "Phone verification, password and account safety",
   "phoneNumberTitle": "Phone Number",
   "phoneVerifyInfo": "Verify your phone number to receive order updates by SMS. A 6-digit code will be sent to your phone.",
+  "phoneVerifyUnavailable": "Phone verification isn't available in this deployment yet. Your number is saved, but no code can be sent until the feature is switched on.",
+  "noPhoneOnFile": "No phone number saved yet.",
   "changePasswordTitle": "Change Password",
   "strengthWeak": "Weak",
   "strengthFair": "Fair",

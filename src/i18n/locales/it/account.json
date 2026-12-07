@@ -84,6 +84,8 @@
   "securitySubtitle": "Verifica del telefono, password e sicurezza dell'account",
   "phoneNumberTitle": "Numero di telefono",
   "phoneVerifyInfo": "Verifica il tuo numero di telefono per ricevere gli aggiornamenti degli ordini via SMS. Ti sarà inviato un codice di 6 cifre.",
+  "phoneVerifyUnavailable": "La verifica del telefono non è ancora disponibile in questa installazione. Il numero è salvato, ma non possiamo inviare un codice finché la funzione non viene attivata.",
+  "noPhoneOnFile": "Nessun numero di telefono salvato.",
   "changePasswordTitle": "Cambia password",
   "strengthWeak": "Debole",
   "strengthFair": "Discreta",

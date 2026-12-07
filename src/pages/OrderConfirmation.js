@@ -250,9 +250,23 @@ function OrderConfirmation() {
 
         <div className="confirmation-actions">
           {isGuest ? (
-            <Link to="/menu" className="contact-btn confirmation-primary">
-              {t('checkout.continueShopping')}
-            </Link>
+            <>
+              {/* The guest has no account to open later, so the confirmation
+                  itself links to the tracking page. It authorizes with the
+                  token this device stored when the order was placed. */}
+              <Link
+                to={`/orders/${order.id}`}
+                className="contact-btn confirmation-primary"
+              >
+                {t('checkout.trackOrder')}
+              </Link>
+              <Link to="/menu" className="menu-btn">
+                {t('checkout.continueShopping')}
+              </Link>
+              <p className="confirmation-link">
+                {t('checkout.guestTrackingNote')}
+              </p>
+            </>
           ) : (
             <>
               <Link

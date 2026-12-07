@@ -20,6 +20,8 @@
 // a translation is missing. Nothing here changes ids, prices, option identity
 // or the denormalized `category` value used for filtering.
 
+import { staticCategoryLabel, staticOptionLabel } from '../i18n/contentLabels';
+
 export const DEFAULT_CONTENT_LANGUAGE = 'en';
 export const TRANSLATED_CONTENT_LANGUAGES = ['ar', 'it'];
 
@@ -178,6 +180,7 @@ export function localizedProductDescription(product, language) {
 export function localizedProductCategory(product, language) {
   return (
     localizedField(product?.categoryTranslations, language, 'name') ||
+    staticCategoryLabel(product?.category, language) ||
     clean(product?.category)
   );
 }
@@ -185,6 +188,7 @@ export function localizedProductCategory(product, language) {
 export function localizedCategoryName(category, language) {
   return (
     localizedField(category?.translations, language, 'name') ||
+    staticCategoryLabel(category?.name, language) ||
     clean(category?.name)
   );
 }
@@ -200,7 +204,11 @@ export function localizedOptionLabel(product, section, option, language) {
       : null;
   const map = entry && isObject(entry[section]) ? entry[section] : null;
   const translated = option.id && map ? clean(map[option.id]) : '';
-  return translated || clean(option[optionField(section)]);
+  return (
+    translated ||
+    staticOptionLabel(option.id, language) ||
+    clean(option[optionField(section)])
+  );
 }
 
 export function hasOptionTranslation(translations, section, id) {
@@ -224,7 +232,9 @@ export function getCategoryLabels(products, language) {
       'name'
     );
     if (translated) labels.set(value, translated);
-    else if (!labels.has(value)) labels.set(value, value);
+    else if (!labels.has(value)) {
+      labels.set(value, staticCategoryLabel(value, language) || value);
+    }
   });
   return labels;
 }

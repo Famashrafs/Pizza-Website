@@ -11,7 +11,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { getEstimatedTime } from '../utils/checkoutLogic';
 import { RESTAURANT_SETTINGS } from '../config/restaurant';
-import { getOrderStatusMeta, normalizeOrderStatus } from '../config/orderStatus';
+import { normalizeOrderStatus } from '../config/orderStatus';
 import {
   getOrderForUser,
   getGuestOrder,
@@ -172,8 +172,6 @@ function OrderConfirmation() {
   const isPickup = order.fulfillmentType === 'pickup';
   const estimated =
     order.estimatedTime || getEstimatedTime(order.fulfillmentType);
-  const statusMeta = getOrderStatusMeta(order.orderStatus);
-  const statusLabel = statusMeta?.labelKey ? t(statusMeta.labelKey) : (statusMeta?.label || 'Order placed');
   const customerName = order.customer?.fullName || t('checkout.defaultCustomerName');
 
   return (
@@ -232,21 +230,15 @@ function OrderConfirmation() {
           )
         )}
 
-        <p className="confirmation-status">
-          {t('checkout.statusLabel')}{' '}
-          <strong>{statusLabel}</strong>
-          {order.paymentStatus === 'pending' && order.paymentMethod === 'cash' && (
-            <span className="confirmation-pay-note">
-              {' '}
-              · {isPickup ? t('checkout.paymentDueOnPickup') : t('checkout.paymentDueOnDelivery')}
-            </span>
-          )}
-        </p>
+        {/* The progress block states the current status, so the old
+            "Status: ..." line that repeated it is gone. */}
+        <OrderStatusTracker order={order} />
 
-        <div className="confirmation-tracker">
-          <h3>{t('checkout.orderProgress')}</h3>
-          <OrderStatusTracker order={order} />
-        </div>
+        {order.paymentStatus === 'pending' && order.paymentMethod === 'cash' && (
+          <p className="confirmation-pay-note confirmation-pay-note--line">
+            {isPickup ? t('checkout.paymentDueOnPickup') : t('checkout.paymentDueOnDelivery')}
+          </p>
+        )}
 
         <div className="confirmation-actions">
           {isGuest ? (

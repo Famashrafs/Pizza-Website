@@ -134,5 +134,6 @@
   "errorPhoneInvalid": "يرجى إدخال رقم هاتف صالح.",
   "errorStreetRequired": "عنوان الشارع مطلوب للتوصيل.",
   "errorCityRequired": "المدينة مطلوبة للتوصيل.",
-  "errorContactPhoneRequired": "رقم هاتف للتواصل مطلوب للتوصيل."
+  "errorContactPhoneRequired": "رقم هاتف للتواصل مطلوب للتوصيل.",
+  "orderProgressNow": "الآن"
 }

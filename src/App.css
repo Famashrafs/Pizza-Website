@@ -4046,31 +4046,46 @@ textarea::placeholder {
   font-size: 13px;
 }
 
+/* Order notes: the label sits above the field and the field takes the full
+   width of the card. It used to be a flex row, which squeezed the label into a
+   narrow column and pushed the textarea past the card's right edge on a
+   phone. */
 .review-notes {
-  display: flex;
-  align-items: center;
+  display: block;
   width: 100%;
-  min-height: 84px;
   margin-top: 12px;
+  text-align: start;
+}
+
+.review-notes label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.review-notes textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  margin: 0;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
+  font: inherit;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--ink);
-  resize: vertical;
   background: var(--surface);
+  resize: vertical;
 }
 
-.review-notes:focus {
+.review-notes textarea:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
-}
-.review-notes textarea {
-      margin: 20px;
-    min-width: 300px;
-    padding: 20px;
-    border: none;
 }
 .checkout-banner {
   border-radius: var(--radius);
@@ -4261,8 +4276,7 @@ textarea::placeholder {
   color: var(--ink);
 }
 
-.confirmation-address,
-.confirmation-status {
+.confirmation-address {
   font-size: 14px;
   color: var(--text);
   margin-bottom: 6px;
@@ -4270,6 +4284,12 @@ textarea::placeholder {
 
 .confirmation-pay-note {
   color: var(--warning);
+}
+
+.confirmation-pay-note--line {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  text-align: start;
 }
 
 .confirmation-actions {
@@ -4492,120 +4512,125 @@ textarea::placeholder {
 }
 
 /* Status tracker */
-.order-tracker {
-  list-style: none;
-  margin: 0 0 24px;
-  padding: 0;
-  display: flex;
+/* Order progress: where the order is, in one glance.
+   A small label, the current state in large type, the sentence that says what
+   happens next, then the steps as a short vertical timeline. Vertical on every
+   screen: a horizontal stepper is the first thing to overflow on a phone. All
+   spacing uses logical properties so Arabic reads the same way mirrored. */
+.order-progress {
+  margin: 18px 0 0;
+  padding: 18px 18px 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  gap: 0;
-  /* The row only works while it has room for every step. Below that the
-     container query further down stacks the steps instead of clipping them. */
-  overflow-x: auto;
+  text-align: start;
 }
 
-/* The tracker is laid out from the width it actually gets, not the viewport:
-   the confirmation card is ~540px wide on a desktop screen while the tracking
-   page is much wider, so a media query would get one of them wrong. */
-.confirmation-tracker,
-.order-detail {
-  container-type: inline-size;
-}
-
-@container (max-width: 640px) {
-  .order-tracker {
-    flex-direction: column;
-    overflow: visible;
-  }
-
-  .order-tracker-step {
-    min-width: 0;
-    padding: 16px 18px;
-  }
-
-  /* Connector: a horizontal rule between stacked steps instead of the
-     vertical divider that separated columns. */
-  .order-tracker-step:not(:last-child)::after {
-    right: auto;
-    left: 18px;
-    top: auto;
-    bottom: 0;
-    transform: none;
-    width: calc(100% - 36px);
-    height: 1px;
-  }
-}
-
-.order-tracker-step {
-  position: relative;
-  flex: 1;
-  min-width: 140px;
-  display: flex;
-  gap: 12px;
-  padding: 22px 18px;
-}
-
-.order-tracker-step:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1px;
-  height: 34px;
-  background: var(--border);
-}
-
-.order-tracker-marker {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--surface-2);
-  color: var(--faint);
-  font-size: 15px;
-}
-
-.order-tracker-step.is-done .order-tracker-marker {
-  background: var(--success-soft);
-  color: var(--success);
-}
-
-.order-tracker-step.is-current .order-tracker-marker {
-  background: var(--primary);
-  color: var(--on-primary);
-  box-shadow: 0 0 0 6px var(--primary-soft);
-}
-
-.order-tracker-step.is-cancelled-step .order-tracker-marker {
-  background: var(--error-soft);
-  color: var(--error);
-}
-
-.order-tracker-label {
-  font-size: 14px;
+.order-progress-title {
+  margin: 0 0 6px;
+  font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.order-progress-now {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.order-tracker-desc {
-  font-size: 12px;
+.order-progress-now.is-cancelled {
+  color: var(--error);
+}
+
+.order-progress-next {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--muted);
-  line-height: 1.45;
-  margin-top: 2px;
 }
 
-.order-tracker-content {
-  flex: 1;
-  min-width: 0;
+.order-progress-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
 }
 
-.order-tracker-step.is-current .order-tracker-label {
-  color: var(--primary-strong);
+.order-progress-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  padding-block: 7px;
+}
+
+/* The connector runs from one dot to the next, down the inline-start edge so
+   it mirrors in Arabic. */
+.order-progress-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 30px;
+  bottom: -2px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.order-progress-step.is-done:not(:last-child)::before {
+  background: var(--success-soft);
+}
+
+.order-progress-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  background: var(--surface-2);
+  color: var(--faint);
+  border: 1px solid var(--border);
+}
+
+.order-progress-step.is-done .order-progress-dot {
+  background: var(--success-soft);
+  border-color: transparent;
+  color: var(--success);
+}
+
+.order-progress-step.is-current .order-progress-dot {
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--on-primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.order-progress-step.is-cancelled-step .order-progress-dot {
+  background: var(--error-soft);
+  border-color: transparent;
+  color: var(--error);
+}
+
+.order-progress-label {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.order-progress-step.is-done .order-progress-label {
+  color: var(--text);
+}
+
+.order-progress-step.is-current .order-progress-label {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 /* ===========================================================================
@@ -6137,15 +6162,6 @@ textarea::placeholder {
     grid-template-columns: 1fr;
   }
 
-  .order-tracker {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-  }
-
-  .order-tracker-step {
-    min-width: 200px;
-  }
-
   .hero-card {
     left: 12px;
     right: 12px;
@@ -6637,11 +6653,6 @@ textarea::placeholder {
   margin-left: 0;
   margin-inline-start: auto;
   text-align: end;
-}
-
-.order-tracker-step:not(:last-child)::after {
-  right: auto;
-  inset-inline-end: 0;
 }
 
 .order-meta {
